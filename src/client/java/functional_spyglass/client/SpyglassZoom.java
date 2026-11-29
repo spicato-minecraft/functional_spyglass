@@ -1,6 +1,7 @@
 package functional_spyglass.client;
 
 import functional_spyglass.config.SpyglassConfig;
+import functional_spyglass.zoom.ZoomHint;
 import functional_spyglass.zoom.ZoomState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -10,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer;
  */
 public final class SpyglassZoom {
 	public static final ZoomState STATE = new ZoomState();
+	private static final ZoomHint HINT = new ZoomHint();
 
 	private SpyglassZoom() {
 	}
@@ -17,10 +19,14 @@ public final class SpyglassZoom {
 	public static void tick(Minecraft client) {
 		LocalPlayer player = client.player;
 		if (player == null || client.screen != null) {
+			HINT.startedScoping(false);
 			STATE.tickScoping(false);
 			return;
 		}
 		boolean scoping = player.isScoping();
+		if (HINT.startedScoping(scoping) && !client.options.keyAttack.isUnbound()) {
+			client.gui.setOverlayMessage(ZoomHint.message(client.options.keyAttack.getName()), false);
+		}
 		if (scoping) {
 			while (client.options.keyAttack.consumeClick()) {
 				STATE.cycle();
