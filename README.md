@@ -1,6 +1,6 @@
 # Functional Spyglass
 
-Fabric mod for Minecraft **1.21.11**. Looking through a vanilla spyglass has **three zoom levels**. Left-click while scoping cycles 1 → 2 → 3 → 1. Lowering the glass resets to level 1.
+Fabric mod for Minecraft **1.21.11**. Looking through a vanilla spyglass has **three zoom levels**. The bound attack control (left-click by default) cycles 1 → 2 → 3 → 1 while scoping. Raising the glass shows a short action-bar message naming that key or mouse button. Lowering the glass resets to level 1.
 
 Level 1 is a slight zoom versus unaided FOV. Level 2 is a bit less zoomed than vanilla spyglass. Level 3 is a bit more zoomed than vanilla spyglass. FOV numbers live in `config/functional_spyglass.json` and can be tweaked from the pack Debug admin once Lane B lands.
 
@@ -71,13 +71,13 @@ See [minecraft-mods/docs/README.md](../docs/README.md) for org-wide release conv
 
 | Layer      | Purpose |
 |------------|---------|
-| Unit tests | Zoom wrap/reset; config reload from a temp dir |
+| Unit tests | Zoom wrap/reset; hint shown only when the glass is raised; config reload from a temp dir |
 | GameTests  | Smoke load; later: scoping + attack does not damage |
 
 Behavior tests are tracked in [Notion Tasks](https://app.notion.com/p/3b716e8d4da380adbd93cf0a73b39d5c). Manual UAT items live in the Mod Catalog.
 
 ## Architecture
 
-Client mixins replace vanilla spyglass FOV scale (0.1 of option FOV), consume attack while scoping to cycle zoom (vanilla discards those clicks), and scale mouse sensitivity vs vanilla scoped FOV. Config uses nested keys `zoom.level_1_fov` / `level_2_fov` / `level_3_fov` so `spicato_admin` can bind sliders without a compile dependency. Gameplay never imports the admin JAR.
+Client mixins replace vanilla spyglass FOV scale (0.1 of option FOV), consume attack while scoping to cycle zoom (vanilla discards those clicks), and scale mouse sensitivity vs vanilla scoped FOV. Raising the spyglass posts an action-bar hint whose keybind argument is the attack binding, so a rebound key or mouse button is named as it is bound. Config uses nested keys `zoom.level_1_fov` / `level_2_fov` / `level_3_fov` so `spicato_admin` can bind sliders without a compile dependency. Gameplay never imports the admin JAR.
 
 Proposal: [Functional spyglass — three zoom levels](https://app.notion.com/p/3d016e8d4da3810896eecab30b3134ad).
